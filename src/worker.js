@@ -1,0 +1,40 @@
+// Serves the static site and sends the homepage contact form to support@cd88direct.com.
+const TO = "support@cd88direct.com";
+const FROM = "website@cd88direct.com";
+const ROLES = ["An administrator (TPA)", "A broker", "A carrier", "Something else"];
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
+    if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return new Response("Bad request", { status: 400 });
+    }
+    const field = (k, max) => String(body?.[k] ?? "").trim().slice(0, max);
+    const name = field("name", 120);
+    const email = field("email", 200);
+    const organization = field("organization", 200);
+    const role = ROLES.includes(body?.role) ? body.role : "Not given";
+    const message = field("message", 5000);
+
+    // Bots fill the hidden field; tell them it worked and drop the message.
+    if (field("website", 200)) return new Response(null, { status: 204 });
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+      return new Response("Missing name, email or message", { status: 422 });
+    }
+
+    await env.EMAIL.send({
+      to: TO,
+      from: FROM,
+      replyTo: email,
+      subject: `Website: ${name}${organization ? ` (${organization})` : ""}`,
+      text: `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || "Not given"}\nThey are: ${role}\n\n${message}\n`,
+    });
+    return new Response(null, { status: 204 });
+  },
+};
