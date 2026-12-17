@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CD88Direct</title>
-<link rel="icon" href="/icon.png">
-<meta name="description" content="CD88Direct captures CD-88 payroll deduction authorizations in the field, files them with the State Controller's Office on its calendar, and reconciles what SCO withholds against what your carriers bill.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<style>
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="CD88Direct" description="CD88Direct captures CD-88 payroll deduction authorizations in the field, files them with the State Controller's Office on its calendar, and reconciles what SCO withholds against what your carriers bill.">
+<style is:global>
 :root{color-scheme:light dark;
 --navy:#152742;--deep:#0e1b2e;--gold:#B08D3F;--gl:#C9A85C;--on:#f7f7f5;
 --bg:light-dark(#f7f7f5,#0b1626);--panel:light-dark(#fff,#132440);--ink:light-dark(#1a2230,#e9ecf1);
@@ -281,8 +275,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--gl)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sig path{stroke-dashoffset:0}}
 </style>
-</head>
-<body>
 
 <nav aria-label="Main">
   <div class="wrap">
@@ -672,7 +664,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gl)}
   </div>
 </footer>
 
-<script>
+<script is:inline>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -782,6 +774,4 @@ if (!reduce) setInterval(() => {
 }, 3600);
 }
 </script>
-
-</body>
-</html>
+</Base>
