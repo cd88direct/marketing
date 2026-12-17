@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cd88direct-marketing",
+  "compatibility_date": "2026-12-01",
+  // Static assets only, no Worker script. /privacy serves privacy.html.
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // Once the domain is on Cloudflare, add it here:
+  // "routes": [{ "pattern": "cd88direct.com", "custom_domain": true }]
+}
