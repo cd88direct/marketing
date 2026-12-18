@@ -1,0 +1,777 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="CD88Direct" description="CD88Direct captures CD-88 payroll deduction authorizations in the field, files them with the State Controller's Office on its calendar, and reconciles what SCO withholds against what your carriers bill.">
+<style is:global>
+:root{color-scheme:light dark;
+--navy:#152742;--deep:#0e1b2e;--gold:#B08D3F;--gl:#C9A85C;--on:#f7f7f5;
+--bg:light-dark(#f7f7f5,#0b1626);--panel:light-dark(#fff,#132440);--ink:light-dark(#1a2230,#e9ecf1);
+--head:light-dark(#152742,#f7f7f5);--muted:light-dark(rgba(21,39,66,.66),rgba(247,247,245,.68));
+--rule:light-dark(rgba(21,39,66,.12),rgba(247,247,245,.12));--acc:light-dark(#8f6f2c,#C9A85C);--stone:light-dark(#efeeea,#0e1b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Barlow',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;color:var(--head)}
+h3{font-size:20px;line-height:1.25;color:var(--head)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:60ch;margin-top:18px}
+.label{font-weight:600;font-size:15px;color:var(--acc);margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+.gold{background:var(--gl);color:var(--deep)}
+.gold:hover{background:#d6b871}
+.ghost{border:1.5px solid rgba(247,247,245,.3);color:var(--on)}
+.ghost:hover{border-color:var(--gl)}
+
+/* wordmark */
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:40px;height:40px;border-radius:50%;border:2.5px solid currentColor;position:relative;display:grid;place-items:center;font:700 16px/1 Georgia,serif;flex:none}
+.seal::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.2px solid var(--gold)}
+.word{font:700 19px Georgia,serif;letter-spacing:.01em}.word b{color:var(--gl)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--on);border-bottom:1px solid rgba(247,247,245,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--gl)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:900px){nav ul{display:none}}
+@media(max-width:420px){nav .btn{padding:0 14px;font-size:14px}nav .word{font-size:16px}nav .seal{width:34px;height:34px;font-size:14px}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(ellipse at 72% 40%,#1e3a63 0%,var(--navy) 42%,var(--deep) 100%);color:var(--on);overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw),0 100%);padding-bottom:9vw;margin-bottom:-1px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;padding-top:clamp(48px,7vw,96px);min-height:min(820px,92vh)}
+.hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.03em}
+.hero .lead{color:rgba(247,247,245,.74)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding:0;list-style:none;font-size:15px;color:rgba(247,247,245,.78)}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--gl)}
+.orbit{position:absolute;inset:0;pointer-events:none}
+.orbit svg{position:absolute;left:72%;top:46%;width:1400px;height:1400px;transform:translate(-50%,-50%)}
+.spin{transform-origin:700px 700px;animation:spin 90s linear infinite}
+.spin.r{animation-duration:140s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage{position:relative;display:grid;place-items:center;min-height:600px}
+.stage .tag{position:absolute;background:rgba(14,27,46,.86);border:1px solid rgba(201,168,92,.35);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;color:var(--on);box-shadow:0 18px 40px rgba(0,0,0,.3);animation:bob 6s ease-in-out infinite}
+.stage .tag b{display:block;color:var(--gl);font-weight:600}
+.t1{left:-12%;top:12%}.t2{right:-8%;top:46%;animation-delay:-2s!important}.t3{left:-10%;bottom:10%;animation-delay:-4s!important}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{min-height:560px}.orbit svg{left:50%;top:70%}.t1{left:0}.t2{right:0}}
+@media(max-width:520px){.stage .tag{display:none}.stage{min-height:500px}}
+
+/* phone */
+.pw{--s:.68;width:calc(414px*var(--s));height:calc(868px*var(--s));position:relative;flex:none}
+.dev{position:absolute;left:0;top:0;width:414px;height:868px;transform:scale(var(--s));transform-origin:0 0;background:#12161c;border-radius:58px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.scr{position:relative;width:390px;height:844px;background:#f7f7f5;border-radius:46px;overflow:hidden;color:#1a2230;font-size:15px;line-height:1.4}
+.island{position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:90}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0 42px;z-index:80;font:600 16px 'Barlow';color:#152742}
+.sbar i{width:25px;height:12px;border-radius:4px;border:1.5px solid #152742;display:block;position:relative}
+.sbar i::after{content:"";position:absolute;inset:1.5px;right:5px;background:#152742;border-radius:1.5px}
+.homebar{position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#12161c;z-index:95}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.view.on{opacity:1}
+.ph{padding:62px 24px 0}
+.sm{font:600 10.5px 'Barlow';letter-spacing:.12em;text-transform:uppercase;color:rgba(21,39,66,.48)}
+.card{background:#fff;border:1px solid rgba(21,39,66,.08);border-radius:18px;box-shadow:0 1px 3px rgba(21,39,66,.05)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(21,39,66,.06)}
+.row:last-child{border:0}
+.row b{font:500 11.5px 'Barlow';letter-spacing:.05em;text-transform:uppercase;color:rgba(21,39,66,.45);white-space:nowrap;padding-top:2px}
+.row span{font:500 14.5px 'Barlow';text-align:right}
+.pill{border-radius:999px;padding:17px;font:600 16px 'Barlow';text-align:center}
+.pill.p{background:#152742;color:#fff}
+.pill.g{border:1.5px solid rgba(21,39,66,.16);color:#152742;padding:15px;font-size:15px}
+.sig path{stroke-dasharray:900;stroke-dashoffset:900}
+.view.on .sig path{animation:draw 2.4s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dot{width:9px;height:9px;border-radius:50%;background:#B08D3F;flex:none}
+
+/* sections */
+section{position:relative}
+.band{padding-block:clamp(72px,9vw,128px)}
+
+/* loop */
+.loop .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.ring{position:relative;aspect-ratio:1;width:100%;max-width:600px;margin-inline:auto;container-type:inline-size}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .core{position:absolute;inset:31%;border-radius:50%;background:var(--navy);color:var(--on);display:grid;place-items:center;text-align:center;padding:8%;box-shadow:0 30px 60px rgba(21,39,66,.25)}
+.ring .core p{font-size:clamp(13px,2.6cqw,16px);line-height:1.35;color:rgba(247,247,245,.8)}
+.ring .core strong{display:block;font-size:clamp(17px,4cqw,24px);line-height:1.1;color:var(--on);margin-bottom:6px;font-weight:600}
+.node{position:absolute;left:50%;top:50%;width:0;height:0}
+.node button{position:absolute;transform:translate(-50%,-50%);background:var(--panel);border:1.5px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:44px;font:600 clamp(13px,2.4cqw,15px) 'Barlow';color:var(--head);white-space:nowrap;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.node button.on{background:var(--gl);border-color:var(--gl);color:var(--deep)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:2px}
+.steps li{padding:14px 0 14px 18px;border-left:2px solid var(--rule);cursor:pointer;transition:border-color .3s}
+.steps li h3{font-size:18px;transition:color .3s}
+.steps li p{font-size:15.5px;color:var(--muted);margin-top:4px}
+.steps li.on{border-color:var(--gold)}
+.steps li.on h3{color:var(--acc)}
+@media(max-width:900px){.loop .wrap{grid-template-columns:minmax(0,1fr)}.ring{max-width:520px}}
+@media(max-width:520px){.ring .node{display:none}.ring{max-width:340px}}
+
+/* field */
+.field{background:var(--stone);clip-path:polygon(0 6vw,100% 0,100% 100%,0 100%);margin-top:-6vw;padding-top:calc(6vw + clamp(72px,9vw,128px))}
+.field .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.duo{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:0;padding:40px 0}
+.duo::before{content:"";position:absolute;left:50%;top:50%;width:min(560px,110%);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--navy);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.duo::after{content:"";position:absolute;left:50%;top:50%;width:min(460px,90%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(201,168,92,.45)}
+.duo .pw{--s:.56;z-index:1}
+.duo .pw+.pw{margin-left:-40px;margin-top:70px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:40px}
+.feats div{padding-top:18px;border-top:1.5px solid var(--rule)}
+.feats p{font-size:15.5px;color:var(--muted);margin-top:6px}
+.ico{width:38px;height:38px;color:var(--acc);margin-bottom:10px}
+@media(max-width:900px){.field .wrap{grid-template-columns:minmax(0,1fr)}.duo{order:2}}
+@media(max-width:520px){.duo .pw{--s:.46}.feats{grid-template-columns:minmax(0,1fr)}}
+
+/* console */
+.console{background:var(--bg)}
+.console .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.win{margin-top:56px;border-radius:18px;background:#fff;box-shadow:0 40px 100px rgba(21,39,66,.22),0 0 0 1px rgba(21,39,66,.08);overflow:hidden;color:#1a2230}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#efeeea;border-bottom:1px solid rgba(21,39,66,.08)}
+.bar i{width:11px;height:11px;border-radius:50%;background:rgba(21,39,66,.16)}
+.bar span{margin-left:14px;flex:1;max-width:420px;background:#fff;border-radius:8px;padding:4px 12px;font-size:13px;color:rgba(21,39,66,.5)}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:520px}
+.side{background:#152742;color:#f7f7f5;padding:22px 14px}
+.side .mark{padding:0 8px 22px}.side .seal{width:30px;height:30px;font-size:12px;border-width:2px}.side .word{font-size:15px}
+.side small{display:block;padding:14px 10px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,247,245,.45)}
+.side a{display:block;padding:8px 10px;border-radius:9px;font-size:14.5px;text-decoration:none;color:rgba(247,247,245,.78)}
+.side a.on{background:rgba(201,168,92,.18);color:#C9A85C;font-weight:600}
+.main{padding:26px 30px;background:#f7f7f5}
+.main .crumb{font-size:13px;color:rgba(21,39,66,.5)}
+.main h4{font:600 26px/1.15 'Barlow';letter-spacing:-.01em;color:#152742;margin:4px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid rgba(21,39,66,.08);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(21,39,66,.48);font-weight:600}
+.kpi span{display:block;font:600 24px/1.2 'Barlow';color:#152742;margin-top:6px}
+.kpi.warn span{color:#a03c2d}
+.tbl{margin-top:16px;background:#fff;border:1px solid rgba(21,39,66,.08);border-radius:14px;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(21,39,66,.48);font-weight:600;padding:12px 16px;border-bottom:1px solid rgba(21,39,66,.08)}
+.tbl td{padding:13px 16px;border-bottom:1px solid rgba(21,39,66,.06)}
+.tbl tr:last-child td{border:0}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.ok{background:#e3f1ea;color:#1e6e50}.bad{background:#f7e4e0;color:#a03c2d}.wait{background:#f6eedb;color:#6f5520}
+.sample{font-size:13px;color:var(--muted);margin-top:12px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:64px}
+.trio div{position:relative;padding-left:26px}
+.trio div::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border:2px solid var(--gold);transform:rotate(45deg)}
+.trio p{font-size:15.5px;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.console .head,.trio{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.main{padding:18px 14px}}
+
+/* filing */
+.filing{background:var(--navy);color:var(--on);clip-path:polygon(0 0,100% 5vw,100% 100%,0 calc(100% - 5vw));padding-block:calc(5vw + clamp(72px,9vw,128px))}
+.filing h2{color:var(--on)}
+.filing .lead{color:rgba(247,247,245,.72)}
+.filing .label{color:var(--gl)}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px}
+.track::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(247,247,245,.14)}
+.track::after{content:"";position:absolute;left:0;top:27px;height:2px;width:100%;background:linear-gradient(90deg,var(--gl),rgba(201,168,92,0));transform-origin:left;animation:fill 6s ease-in-out infinite}
+@keyframes fill{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.track div{position:relative;z-index:1}
+.track em{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--deep);border:2px solid var(--gl);color:var(--gl);font-style:normal;margin-bottom:20px}
+.track em svg{width:24px;height:24px}
+.track h3{color:var(--on)}
+.track p{font-size:15.5px;color:rgba(247,247,245,.68);margin-top:6px}
+.file{margin-top:64px;display:flex;flex-wrap:wrap;gap:14px}
+.file span{border:1px solid rgba(247,247,245,.16);border-radius:12px;padding:12px 16px;font-size:15px;color:rgba(247,247,245,.85);background:rgba(255,255,255,.03)}
+.file span b{color:var(--gl);font-weight:600;margin-right:6px}
+@media(max-width:900px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.track::before,.track::after{display:none}}
+@media(max-width:520px){.track{grid-template-columns:minmax(0,1fr)}}
+
+/* security */
+.sec .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.big{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin-inline:auto}
+.big .disc{position:absolute;inset:0;border-radius:50%;background:var(--navy);overflow:hidden}
+.big .disc::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg,rgba(201,168,92,.12) 0 7.5deg,transparent 7.5deg 15deg);animation:spin 120s linear infinite}
+.big .num{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(130px,22vw,250px)/1 Georgia,serif;color:transparent;background:linear-gradient(160deg,#e2c98c 10%,#B08D3F 55%,#8f6f2c 90%);-webkit-background-clip:text;background-clip:text}
+.big .rim{position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(201,168,92,.55)}
+.big .lock{position:absolute;right:4%;bottom:8%;width:26%;aspect-ratio:1;border-radius:50%;background:var(--gl);display:grid;place-items:center;color:var(--deep);box-shadow:0 18px 40px rgba(21,39,66,.3)}
+.big .lock svg{width:44%}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;margin-top:40px}
+.list div{border-top:1.5px solid var(--rule);padding-top:18px}
+.list p{font-size:15.5px;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.sec .wrap{grid-template-columns:minmax(0,1fr)}.big{max-width:340px}}
+@media(max-width:520px){.list{grid-template-columns:minmax(0,1fr)}}
+
+/* cta */
+.cta-band{background:var(--stone);padding-block:clamp(64px,8vw,112px)}
+.slab{position:relative;background:var(--gl);color:var(--deep);border-radius:28px;overflow:hidden;padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.slab::before{content:"";position:absolute;right:-12%;top:50%;transform:translateY(-50%);width:62%;aspect-ratio:1;background:var(--navy);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.95}
+.slab::after{content:"";position:absolute;right:3%;top:50%;transform:translateY(-50%);width:28%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(201,168,92,.6)}
+.slab h2{color:var(--deep);position:relative;z-index:1}
+.slab p{position:relative;z-index:1;margin-top:14px;font-size:18px;max-width:52ch;color:rgba(14,27,46,.8)}
+.slab .mail{position:relative;z-index:1;display:inline-block;margin-top:22px;font-weight:600;color:var(--deep)}
+@media(max-width:900px){.slab{grid-template-columns:minmax(0,1fr)}.slab::before{display:none}.slab::after{display:none}}
+
+footer{background:var(--deep);color:rgba(247,247,245,.72);padding-block:48px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer .mark{color:var(--on)}
+footer ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+footer a{text-decoration:none}footer a:hover{color:var(--gl)}
+
+
+/* who */
+.who{padding-top:0}
+.who .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px}
+.cols svg{width:84px;height:84px;margin-bottom:22px}
+.cols h3{font-size:24px}
+.cols p{font-size:16px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.who .top,.cols{grid-template-columns:minmax(0,1fr)}.cols{gap:44px}}
+
+/* organizations */
+.orgs{background:var(--navy);color:var(--on);clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%);padding-block:calc(4vw + clamp(72px,9vw,120px)) clamp(72px,9vw,120px);overflow:hidden}
+.orgs h2{color:var(--on);max-width:20ch}
+.orgs .lead{color:rgba(247,247,245,.72)}
+.orgs .label{color:var(--gl)}
+.marq{margin-top:56px;display:grid;gap:14px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lane{display:flex;gap:14px;width:max-content;animation:slide 120s linear infinite}
+.lane.b{animation-direction:reverse;animation-duration:140s}
+.lane span{flex:none;display:flex;align-items:center;gap:12px;border:1px solid rgba(247,247,245,.14);border-radius:999px;padding:12px 20px;font-size:16px;font-weight:500;color:rgba(247,247,245,.88);white-space:nowrap}
+.lane span::before{content:"";width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--gl)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.fine{font-size:13.5px;color:rgba(247,247,245,.55);margin-top:36px;max-width:90ch}
+
+/* contact form */
+.form{position:relative;z-index:1;background:var(--deep);color:var(--on);border-radius:20px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:500;color:rgba(247,247,245,.78)}
+.form .w{grid-column:1/-1}
+.form input,.form select,.form textarea{font:16px 'Barlow',system-ui,sans-serif;color:var(--on);background:rgba(247,247,245,.06);border:1.5px solid rgba(247,247,245,.16);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.form select option{color:#1a2230}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gl)}
+.form button{grid-column:1/-1;border:0;cursor:pointer;justify-content:center;background:var(--gl);color:var(--deep);font-family:inherit}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form output{grid-column:1/-1;font-size:15px;color:rgba(247,247,245,.82);min-height:1.5em}
+.form output a{color:var(--gl)}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr);padding:20px}}
+@media(prefers-reduced-motion:reduce){.lane{flex-wrap:wrap;width:auto}.lane.b{display:none}.marq{mask-image:none;-webkit-mask-image:none}}
+
+
+/* phones */
+@media(max-width:600px){
+.hero .wrap{gap:28px}
+.stage{min-height:0!important;height:440px;overflow:hidden;place-items:start center;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+#hero-phone{--s:.62}
+.facts{margin-top:32px}
+.ring{display:none}
+.steps{margin-top:20px}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl table{min-width:0}
+.tbl th:nth-child(2),.tbl td:nth-child(2),.tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+.win{margin-top:36px}
+.trio,.cols,.track,.file{margin-top:40px}
+.big{max-width:240px}
+.duo{padding:24px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sig path{stroke-dashoffset:0}}
+</style>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="CD88Direct home"><span class="seal">88</span><span class="word">CD88<b>DIRECT</b></span></a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#who">Who it's for</a></li>
+      <li><a href="#field">Field app</a></li>
+      <li><a href="#console">Reconciliation</a></li>
+      <li><a href="#filing">SCO filing</a></li>
+      <li><a href="#security">Security</a></li>
+    </ul>
+    <a class="btn gold" href="#demo">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 1400 1400">
+      <g class="spin"><circle cx="700" cy="700" r="300" fill="none" stroke="rgba(201,168,92,.22)" stroke-width="2" stroke-dasharray="2 14"/><circle cx="700" cy="400" r="6" fill="#C9A85C"/></g>
+      <g class="spin r"><circle cx="700" cy="700" r="430" fill="none" stroke="rgba(247,247,245,.07)" stroke-width="2"/><circle cx="1130" cy="700" r="5" fill="#f7f7f5" opacity=".6"/></g>
+      <g class="spin"><circle cx="700" cy="700" r="570" fill="none" stroke="rgba(201,168,92,.1)" stroke-width="2"/><circle cx="700" cy="1270" r="7" fill="none" stroke="#C9A85C" stroke-width="2"/></g>
+      <circle cx="700" cy="700" r="690" fill="none" stroke="rgba(247,247,245,.04)" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1>Every CD-88, from the field to the State Controller and back.</h1>
+      <p class="lead">CD88Direct is built for the administrators who run payroll-deduction benefits for California state employees. Capture authorizations on a phone, file them with SCO on its calendar, and check every dollar SCO withholds against what your carriers bill.</p>
+      <div class="cta">
+        <a class="btn gold" href="#demo">Request a demo</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="facts">
+        <li>Works without a signal</li>
+        <li>Files sent on SCO's calendar</li>
+        <li>Reconciled down to the member</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="pw" id="hero-phone">
+        <div class="dev"><div class="scr">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><i></i></div>
+
+          <div class="view on">
+            <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:10px;color:#152742"><span class="seal" style="width:34px;height:34px;font-size:13px;border-width:2.5px">88</span><span class="word" style="font-size:15px">CD88<b style="color:#B08D3F">DIRECT</b></span></div>
+              <span style="border:1.5px solid rgba(21,39,66,.16);border-radius:999px;padding:7px 14px;font:600 13px 'Barlow';color:#152742">Sign out</span>
+            </div>
+            <div style="padding:24px 26px 0">
+              <div class="sm">Field agent</div>
+              <div style="font:600 32px/1.1 'Barlow';letter-spacing:-.02em;margin:7px 0 4px;color:#152742">Marisol Torres</div>
+              <div style="font-size:14px;color:rgba(21,39,66,.55)">Pacific Benefit Administrators</div>
+            </div>
+            <div style="display:flex;gap:12px;margin:22px 26px 0">
+              <div class="card" style="flex:1;padding:15px 16px"><div class="sm">Captured today</div><div style="font:600 30px/1 'Barlow';margin-top:8px;color:#152742">06</div></div>
+              <div class="card" style="flex:1;padding:15px 16px"><div class="sm">Last synced</div><div style="font:600 17px/1.2 'Barlow';margin-top:9px;color:#152742">12 min ago</div></div>
+            </div>
+            <div style="padding:24px 26px 0">
+              <div style="background:#152742;color:#fff;border-radius:22px;padding:24px 22px;display:flex;align-items:center;justify-content:space-between">
+                <span><span style="display:block;font:600 21px/1.15 'Barlow'">New submission</span><span style="display:block;font-size:13px;opacity:.72;margin-top:5px">Hand the device to the applicant</span></span>
+                <span style="width:36px;height:36px;border-radius:50%;background:rgba(201,168,92,.22);display:grid;place-items:center;color:#C9A85C">→</span>
+              </div>
+              <div class="card" style="border-radius:20px;padding:19px 20px;margin-top:13px;display:flex;align-items:center;justify-content:space-between">
+                <span><span style="display:block;font:600 18px/1.15 'Barlow';color:#152742">Pending submissions</span><span style="display:block;font-size:13px;color:rgba(21,39,66,.5);margin-top:4px">Uploading automatically</span></span>
+                <span style="width:36px;height:36px;border-radius:999px;background:#B08D3F;color:#fff;display:grid;place-items:center;font-weight:600">2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="view">
+            <div class="ph">
+              <div class="sm" style="color:#B08D3F">Please review before signing</div>
+              <div style="font:600 22px/1.15 'Barlow';margin-top:4px;color:#152742">Your completed form</div>
+            </div>
+            <div style="padding:14px 24px">
+              <div class="card" style="padding:4px 20px">
+                <div class="row"><b>Work location</b><span>Folsom State Prison</span></div>
+                <div class="row"><b>Type of change</b><span>New</span></div>
+                <div class="row"><b>Deduction begins</b><span>February 2027</span></div>
+                <div class="row"><b>Deduction amount</b><span>$42.50</span></div>
+              </div>
+            </div>
+            <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;box-shadow:0 -10px 40px rgba(18,22,28,.15);padding:24px 22px 34px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><span style="font:600 20px 'Barlow';color:#152742">Sign below</span><span style="font-size:13px;color:rgba(21,39,66,.45)">Use your finger</span></div>
+              <div style="position:relative;background:#f7f7f5;border:1px solid rgba(21,39,66,.1);border-radius:18px;height:200px">
+                <svg class="sig" viewBox="0 0 344 214" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M46 142 C 52 96, 70 70, 78 84 C 86 100, 64 150, 58 156 C 70 120, 96 104, 104 118 C 110 130, 92 140, 86 136 C 100 132, 112 146, 124 140 C 132 134, 130 118, 140 120 C 150 122, 140 144, 152 142 C 162 140, 166 122, 172 124 C 178 126, 170 148, 182 146 C 196 142, 200 110, 212 76 C 206 112, 200 140, 208 146 C 218 152, 226 128, 234 126 C 242 124, 236 146, 246 146 C 258 146, 262 126, 270 128 C 280 132, 268 150, 282 148 C 292 146, 300 136, 306 132" fill="none" stroke="#152742" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div style="position:absolute;left:24px;right:24px;bottom:44px;height:1px;background:rgba(21,39,66,.18)"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="pill g">Clear</div><div class="pill p">Accept</div></div>
+            </div>
+          </div>
+
+          <div class="view" style="background:#efeeea">
+            <div class="ph">
+              <div class="sm">Agent final review</div>
+              <div style="font:600 22px/1.15 'Barlow';margin-top:4px;color:#152742">Verify and submit</div>
+            </div>
+            <div style="padding:14px 24px">
+              <div class="card" style="padding:4px 20px">
+                <div class="row"><b>Applicant</b><span>Daniel A. Reyes</span></div>
+                <div class="row"><b>Work location</b><span>Folsom State Prison</span></div>
+                <div class="row"><b>Deduction begins</b><span>February 2027</span></div>
+                <div class="row"><b>Deduction amount</b><span>$42.50</span></div>
+              </div>
+              <div class="sm" style="margin:18px 0 8px">Applicant signature</div>
+              <div class="card" style="height:112px;display:grid;place-items:center">
+                <svg viewBox="40 60 280 110" style="width:210px;height:84px" aria-hidden="true"><path d="M46 142 C 52 96, 70 70, 78 84 C 86 100, 64 150, 58 156 C 70 120, 96 104, 104 118 C 110 130, 92 140, 86 136 C 100 132, 112 146, 124 140 C 132 134, 130 118, 140 120 C 150 122, 140 144, 152 142 C 162 140, 166 122, 172 124 C 178 126, 170 148, 182 146 C 196 142, 200 110, 212 76 C 206 112, 200 140, 208 146 C 218 152, 226 128, 234 126 C 242 124, 236 146, 246 146 C 258 146, 262 126, 270 128 C 280 132, 268 150, 282 148 C 292 146, 300 136, 306 132" fill="none" stroke="#152742" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 24px 34px">
+              <div class="pill p">Submit to CD88Direct</div>
+              <div class="pill g" style="margin-top:10px">Return to form for correction</div>
+            </div>
+          </div>
+
+          <div class="view">
+            <div class="ph" style="display:flex;align-items:center;gap:12px">
+              <span style="width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(21,39,66,.16);display:grid;place-items:center;color:#152742">←</span>
+              <span style="font:600 22px 'Barlow';color:#152742">Pending submissions</span>
+            </div>
+            <div style="margin:20px 24px 0;background:#f6eedb;border-radius:12px;padding:11px 14px;display:flex;gap:10px;align-items:center;font:500 13px 'Barlow';color:#6f5520"><span class="dot"></span>Offline. Submissions are saved on this device.</div>
+            <div style="padding:14px 24px;display:grid;gap:12px">
+              <div class="card" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span><b style="display:block;font-weight:600;color:#152742">Daniel A. Reyes</b><span style="font-size:13px;color:rgba(21,39,66,.5)">Signed 10:42 AM</span></span><span class="dot"></span></div>
+              <div class="card" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span><b style="display:block;font-weight:600;color:#152742">Angela M. Whitfield</b><span style="font-size:13px;color:rgba(21,39,66,.5)">Signed 10:18 AM</span></span><span class="dot"></span></div>
+              <div class="card" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span><b style="display:block;font-weight:600;color:#152742">Luis R. Ocampo</b><span style="font-size:13px;color:rgba(21,39,66,.5)">Signed 9:51 AM</span></span><span class="dot"></span></div>
+            </div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 24px 34px;text-align:center">
+              <div style="font-size:12.5px;color:rgba(21,39,66,.45);margin-bottom:10px">No network. Forms stay encrypted on this device.</div>
+              <div class="pill" style="background:#8b93a1;color:#fff">Sync unavailable offline</div>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+      </div>
+      <div class="tag t1" id="tag-a"><b>Captured</b>Signed on the device</div>
+      <div class="tag t2"><b>Encrypted</b>Until it reaches your database</div>
+      <div class="tag t3"><b>Queued for SCO</b>Next file goes on the next send day</div>
+    </div>
+  </div>
+</header>
+
+<section class="band loop" id="how">
+  <div class="wrap">
+    <div>
+      <span class="label">How it works</span>
+      <h2>One system for the whole life of a deduction.</h2>
+      <p class="lead">Today a CD-88 passes through paper, spreadsheets, an FTP upload and a stack of carrier invoices. CD88Direct keeps it in one place, from the signature to the payment check.</p>
+      <ul class="steps" id="steps"></ul>
+    </div>
+    <div class="ring" id="ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="var(--rule)" stroke-width=".5"/>
+        <circle id="arc" cx="50" cy="50" r="40" fill="none" stroke="#C9A85C" stroke-width=".9" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .9s ease"/>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--rule)" stroke-width=".25" stroke-dasharray=".6 1.6"/>
+      </svg>
+      <div class="core"><div><strong id="core-t">Capture</strong><p id="core-p">In the field</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band who" id="who">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="label">Who it's for</span>
+        <h2>When the deductions line up, everyone's job gets easier.</h2>
+      </div>
+      <p class="lead" style="margin:0">CD88Direct is built for the administrator. The brokers who sign members up and the carriers who cover them feel it too, because everyone is finally working from the same numbers.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#152742"/><circle cx="42" cy="42" r="30" fill="none" stroke="#C9A85C" stroke-width="2"/><circle cx="42" cy="42" r="9" fill="#C9A85C"/></svg>
+        <h3>Administrators</h3>
+        <p>Run the whole program from one console: submissions, SCO files, rejections, deduction reports and carrier invoices, with a record of who did what and when.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 2 L82 42 L42 82 L2 42 Z" fill="#C9A85C"/><path d="M42 18 L66 42 L42 66 L18 42 Z" fill="none" stroke="#152742" stroke-width="2"/></svg>
+        <h3>Brokers</h3>
+        <p>Each broker gets its own agents and its own view. Your people see your submissions and how they fared with SCO, and nobody else's.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 2 L77 22 L77 62 L42 82 L7 62 L7 22 Z" fill="#152742"/><path d="M24 44 L36 56 L60 30" fill="none" stroke="#C9A85C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Carriers</h3>
+        <p>Every invoice is checked against what SCO actually withheld, member by member, so what you're paid matches who's covered and mismatches turn up early.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band field" id="field">
+  <div class="wrap">
+    <div>
+      <span class="label">The field app</span>
+      <h2>Your agents sign people up wherever they find them.</h2>
+      <p class="lead">At a worksite, a break room or a parking lot. The applicant fills in the CD-88 on the agent's phone and signs with a finger. The agent checks it and taps submit. If there's no signal, it waits on the phone, encrypted, and goes up on its own later.</p>
+      <div class="feats">
+        <div>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg>
+          <h3>Works offline</h3>
+          <p>Forms are encrypted on the device and sync when the phone is back online.</p>
+        </div>
+        <div>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c2-4 4-9 5-7s-3 8-1 8 3-6 5-5-1 5 1 5 3-3 4-3 1 2 3 1"/><path d="M3 21h18"/></svg>
+          <h3>Signed on screen</h3>
+          <p>The applicant reviews the whole form before signing. No paper to scan or lose.</p>
+        </div>
+        <div>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16l2 2 4-4"/></svg>
+          <h3>Checked before it's sent</h3>
+          <p>The agent verifies every form and can hand it back for a fix before it leaves the phone.</p>
+        </div>
+        <div>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Tied to the agent</h3>
+          <p>A capture only syncs while the agent who took it is signed in on that phone.</p>
+        </div>
+      </div>
+    </div>
+    <div class="duo" aria-hidden="true">
+      <div class="pw">
+        <div class="dev"><div class="scr">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><i></i></div>
+          <div class="ph" style="padding-bottom:10px">
+            <div style="display:flex;justify-content:space-between"><span style="font:600 16px 'Barlow';color:#152742">CD-88 deduction authorization</span><span style="font:600 14px 'Barlow';color:rgba(21,39,66,.5)">Cancel</span></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px"><div style="flex:1;height:5px;border-radius:999px;background:rgba(21,39,66,.1)"><i style="display:block;height:100%;width:65%;border-radius:999px;background:#B08D3F"></i></div><span style="font-size:11.5px;color:rgba(21,39,66,.5)">11 of 17</span></div>
+          </div>
+          <div style="padding:0 24px" id="form-fields"></div>
+          <div style="position:absolute;left:24px;right:24px;bottom:30px"><div class="pill p">Review and sign</div></div>
+          <div class="homebar"></div>
+        </div></div>
+      </div>
+      <div class="pw">
+        <div class="dev"><div class="scr" style="background:#efeeea">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><i></i></div>
+          <div class="ph"><div class="sm">Agent final review</div><div style="font:600 22px/1.15 'Barlow';margin-top:4px;color:#152742">Verify and submit</div></div>
+          <div style="padding:14px 24px">
+            <div class="card" style="padding:4px 20px">
+              <div class="row"><b>Applicant</b><span>Angela M. Whitfield</span></div>
+              <div class="row"><b>Work location</b><span>Caltrans District 3</span></div>
+              <div class="row"><b>Type of change</b><span>Change</span></div>
+              <div class="row"><b>Deduction begins</b><span>March 2027</span></div>
+              <div class="row"><b>Deduction amount</b><span>$18.75</span></div>
+            </div>
+            <div class="sm" style="margin:18px 0 8px">Identity photo (optional)</div>
+            <div style="border:1.5px dashed rgba(21,39,66,.2);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.5)"><span style="font-size:12.5px;color:rgba(21,39,66,.55)">A photo of the member or their badge. Encrypted on this device.</span><span style="flex:none;border:1.5px solid rgba(21,39,66,.16);border-radius:999px;padding:9px 15px;font:600 13px 'Barlow';color:#152742">Add photo</span></div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 24px 34px"><div class="pill p">Submit to CD88Direct</div><div class="pill g" style="margin-top:10px">Return to form for correction</div></div>
+          <div class="homebar"></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band console" id="console">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="label">The console</span>
+        <h2>What SCO withheld, next to what each carrier billed.</h2>
+      </div>
+      <p class="lead" style="margin:0">SCO's deduction reports come in on their own. Your staff upload each carrier's invoice, and CD88Direct lines the two up member by member, shows what doesn't match and works out what you owe each carrier.</p>
+    </div>
+    <div class="win" aria-label="The CD88Direct console showing a reconciliation month">
+      <div class="bar"><i></i><i></i><i></i><span>console.cd88direct.com/reconciliation/2027-02</span></div>
+      <div class="app">
+        <div class="side">
+          <div class="mark"><span class="seal">88</span><span class="word">CD88<b>DIRECT</b></span></div>
+          <small>Operations</small>
+          <a>Overview</a><a>Submissions</a><a>Batches</a><a class="on">Reconciliation</a><a>Issues</a>
+          <small>Administration</small>
+          <a>Users</a><a>Brokers</a><a>Carriers</a><a>Activity</a><a>Settings</a>
+        </div>
+        <div class="main">
+          <div class="crumb">Reconciliation</div>
+          <h4>February 2027</h4>
+          <div class="kpis">
+            <div class="kpi"><b>SCO withheld</b><span>$184,326.50</span></div>
+            <div class="kpi"><b>Carriers billed</b><span>$184,902.25</span></div>
+            <div class="kpi warn"><b>Difference</b><span>$575.75</span></div>
+            <div class="kpi"><b>Open issues</b><span>7</span></div>
+          </div>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Carrier</th><th class="n">SCO withheld</th><th class="n">Invoice</th><th class="n">Difference</th><th>Status</th></tr></thead>
+              <tbody id="recon"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">Names and amounts here are sample data.</p>
+    <div class="trio">
+      <div><h3>Reports import themselves</h3><p>Twice a month or monthly, however your TPA chose with SCO, each deduction report is picked up and loaded.</p></div>
+      <div><h3>Every mismatch has a home</h3><p>A member billed but not withheld, or withheld but not billed, becomes an issue your staff can work and close.</p></div>
+      <div><h3>The payment check</h3><p>Record what SCO paid you and see it next to what the report says it should have been.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="filing" id="filing">
+  <div class="wrap">
+    <span class="label">SCO filing</span>
+    <h2>The file goes out on SCO's schedule. Nobody has to remember.</h2>
+    <p class="lead">CD88Direct knows SCO's processing calendar. On each day it allows, pending submissions are gathered into a file, sent and announced, and the next day the system goes looking for what SCO rejected.</p>
+    <div class="track">
+      <div><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></em><h3>A send day comes</h3><p>Only the days on SCO's calendar. Never a day it won't take files.</p></div>
+      <div><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></em><h3>The file is built</h3><p>Up to 1,000 submissions a file, first synced first, in SCO's fixed-width format.</p></div>
+      <div><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></em><h3>Sent and announced</h3><p>Uploaded to SCO and the transmittal emailed, without anyone touching it.</p></div>
+      <div><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/></svg></em><h3>Rejections come back</h3><p>The next day SCO's error file is read. Rejected ones go to staff to correct; the rest are accepted.</p></div>
+    </div>
+    <div class="file">
+      <span><b>Corrections</b>are new submissions, so the history of each one stays whole</span>
+      <span><b>Chains</b>keep changes for the same employee in order</span>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="security">
+  <div class="wrap">
+    <div class="big" aria-hidden="true">
+      <div class="disc"></div>
+      <div class="rim"></div>
+      <div class="num">88</div>
+      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    </div>
+    <div>
+      <span class="label">Security</span>
+      <h2>Built around the Social Security numbers it carries.</h2>
+      <p class="lead">A CD-88 holds an employee's SSN. CD88Direct was designed from the first line so that number is almost never in the clear.</p>
+      <div class="list">
+        <div><h3>Encrypted at rest</h3><p>An SSN is decrypted only on the server, and only for the one request that needs it.</p></div>
+        <div><h3>Never in a log</h3><p>Errors name the line and the field, never the value. Matching uses a blind index, not the number.</p></div>
+        <div><h3>Your own database</h3><p>Each administrator gets a separate project. Your members never share a table with anyone else's.</p></div>
+        <div><h3>Two-factor and a full trail</h3><p>Staff sign in with a second factor, and every status change records who made it and when.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="orgs" id="organizations">
+  <div class="wrap">
+    <span class="label">Organizations</span>
+    <h2>Every organization on SCO's list, already in the form.</h2>
+    <p class="lead">The field app offers every dues organization on the State Controller's list. Whichever one a member is joining, the CD-88 is ready for it.</p>
+  </div>
+  <div class="marq" aria-label="Dues organizations on the State Controller's list">
+    <div class="lane" id="lane-a"></div>
+    <div class="lane b" id="lane-b"></div>
+  </div>
+  <div class="wrap">
+    <p class="fine">Names come from the State Controller's Office list of dues organizations and are shown only to say the form supports each one. Being listed doesn't mean an organization uses, is affiliated with or endorses CD88Direct.</p>
+  </div>
+</section>
+
+<section class="cta-band" id="demo">
+  <div class="wrap">
+    <div class="slab">
+      <div>
+        <h2>Bring your next pay period onto CD88Direct.</h2>
+        <p>Tell us a little about your program and we'll walk you through the field app and the console with your own carriers and calendar in mind.</p>
+        <a class="mail" href="mailto:support@cd88direct.com">support@cd88direct.com</a>
+      </div>
+      <form class="form" id="contact" novalidate>
+        <label>Name<input id="c-name" name="name" autocomplete="name" required></label>
+        <label>Work email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+        <label>Organization<input id="c-org" name="organization" autocomplete="organization"></label>
+        <label>You are<select id="c-role" name="role"><option>An administrator (TPA)</option><option>A broker</option><option>A carrier</option><option>Something else</option></select></label>
+        <label class="w">How can we help?<textarea id="c-msg" name="message" required></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input id="c-hp" name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit" id="c-send">Send</button>
+        <output id="c-out" aria-live="polite"></output>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top"><span class="seal">88</span><span class="word">CD88<b>DIRECT</b></span></a>
+    <ul><li><a href="/privacy">Privacy</a></li><li><a href="/support">Support</a></li><li><a href="mailto:support@cd88direct.com">support@cd88direct.com</a></li></ul>
+    <span>© 2026 CD88Direct. Not affiliated with the State Controller's Office.</span>
+  </div>
+</footer>
+
+<script is:inline>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const steps = [
+  ['Capture', 'In the field', 'An agent meets the employee, who fills in and signs the CD-88 on the phone. Staff can key a paper form in the console too.'],
+  ['Intake', 'Checked and linked', 'Each form is checked, stored and linked with anything else in flight for that employee.'],
+  ['Export', 'Sent to SCO', 'On SCO\'s send days the pending forms go out as a file, with the transmittal emailed.'],
+  ['Rejections', 'Back from SCO', 'The next day SCO\'s error file is read and rejected forms go to staff to fix.'],
+  ['Reports', 'What SCO withheld', 'SCO\'s deduction reports are imported as they are published.'],
+  ['Reconcile', 'Against carriers', 'Withholdings are matched with each carrier\'s invoice, member by member.'],
+  ['Payment', 'The last check', 'What SCO paid is compared with what the report says it should be.']
+];
+const ring = document.getElementById('ring');
+const list = document.getElementById('steps');
+list.innerHTML = steps.map((s, i) => `<li data-i="${i}"><h3>${s[0]}</h3><p>${s[2]}</p></li>`).join('');
+ring.insertAdjacentHTML('beforeend', steps.map((s, i) => {
+  const a = (i / steps.length) * 2 * Math.PI - Math.PI / 2;
+  const x = 40 * Math.cos(a), y = 40 * Math.sin(a);
+  return `<div class="node" style="left:${50 + x}%;top:${50 + y}%"><button type="button" data-i="${i}" tabindex="-1">${s[0]}</button></div>`;
+}).join(''));
+const arc = document.getElementById('arc');
+const coreT = document.getElementById('core-t'), coreP = document.getElementById('core-p');
+const C = 2 * Math.PI * 40;
+let cur = 0, timer;
+function show(i) {
+  cur = i;
+  list.querySelectorAll('li').forEach((li, j) => li.classList.toggle('on', j === i));
+  ring.querySelectorAll('.node button').forEach((b, j) => b.classList.toggle('on', j <= i));
+  arc.setAttribute('stroke-dasharray', `${(C * i) / steps.length} ${C}`);
+  coreT.textContent = steps[i][0];
+  coreP.textContent = steps[i][1];
+}
+function auto() {
+  clearInterval(timer);
+  if (!reduce) timer = setInterval(() => show((cur + 1) % steps.length), 3200);
+}
+function pick(e) {
+  const t = e.target.closest('[data-i]');
+  if (!t) return;
+  show(+t.dataset.i);
+  auto();
+}
+list.addEventListener('click', pick);
+ring.addEventListener('click', pick);
+show(0);
+auto();
+
+const fields = [['Email', 'd.reyes@example.com'], ['Mobile phone', '(916) 555-0148'], ['Street address', '2417 Alder Creek Way'], ['Work location', 'Folsom State Prison'], ['Position', 'Correctional Officer'], ['Work phone', '']];
+document.getElementById('form-fields').innerHTML = fields.map(([l, v]) =>
+  `<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"><span class="sm">${l}</span><div style="padding:13px 14px;border:1.5px solid rgba(21,39,66,${v ? '.14' : '.08'});border-radius:12px;background:#fff;min-height:47px;color:${v ? '#1a2230' : 'rgba(21,39,66,.3)'}">${v || '(000) 000-0000'}</div></div>`
+).join('');
+
+const rows = [
+  ['Golden State Dental', 62410.00, 62410.00],
+  ['Sierra Vision Plan', 18225.50, 18311.75],
+  ['Capitol Life & AD&D', 41870.00, 42359.50],
+  ['Delta Ridge Legal', 27104.00, 27104.00],
+  ['Pacific Accident Plan', 34717.00, 34717.00]
+];
+const usd = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+document.getElementById('recon').innerHTML = rows.map(([c, w, b]) => {
+  const d = b - w;
+  const chip = d === 0 ? '<span class="chip ok">Matched</span>' : '<span class="chip bad">' + (c.startsWith('Capitol') ? '4 issues' : '3 issues') + '</span>';
+  return `<tr><td>${c.replace('&', '&amp;')}</td><td class="n">${usd(w)}</td><td class="n">${usd(b)}</td><td class="n">${d ? usd(d) : '—'}</td><td>${chip}</td></tr>`;
+}).join('');
+
+const names = ["Campanile Foundation", "CSU Northridge Foundation", "Calipatria Employees Association", "CSU San Marcos Foundation", "Asian/Pacific State Employees Association", "CA Employees Chap – Corrections USA", "California Statewide Law Enforcement Association", "Statewide University Police Association", "Association of California State Employees with Disabilities", "University Enterprises Corporation California State University, San Bernardino", "Administrative Law Judges Association", "San Francisco State University Foundation, Inc.", "International Union of Operating Engineers", "California State University, Fresno Foundation", "University Corporation at Monterey Bay", "California State University, Bakersfield Foundation", "SFSU Raza Faculty and Staff Association", "University Foundation at Sacramento State", "Sonoma State University Foundation", "International Brotherhood of Peace Officers", "Cal Poly Corporation", "CSU, Dominguez Hills University Foundation", "CSULB 49er Foundation", "Correctional Peace Officers Foundation", "CA Correctional Crime Victim Coalition", "Cal State Fullerton Philanthropic Foundation", "California Staff Assault Task Force", "California Judges Association", "Historical Society & Museum for CDF", "Black Employees Association", "SAC-Fallen Officers Resource Fund", "Tower Foundation SJSU", "Centinela Employee’s Activities Cmte", "CA Fish & Game Wardens Association", "CA Rehabilitation Center Employees Assoc.", "Los Angeles City Employees Association", "United Employees of the State of California", "Coalition of California State Workers", "California Employees Charitable Assistance & Relief Efforts", "Crime Victims Coalition", "Mule Creek Fallen Families Resource Foundation", "Filipino American Law Enforcement Officer Association", "Cal Create", "Helping Employees Learn Prosperity", "Solano Fallen Resource Fund", "California Employee League Association"];
+const half = Math.ceil(names.length / 2);
+const pill = n => `<span>${n.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`;
+for (const [id, set] of [['lane-a', names.slice(0, half)], ['lane-b', names.slice(half)]]) {
+  document.getElementById(id).innerHTML = set.map(pill).join('') + set.map(pill).join('');
+}
+
+const form = document.getElementById('contact');
+const out = document.getElementById('c-out');
+const send = document.getElementById('c-send');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message.trim()) {
+    out.textContent = 'Please add your name, a work email and a message.';
+    return;
+  }
+  send.disabled = true;
+  out.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    out.textContent = "Thanks. We've got your message and will write back soon.";
+  } catch {
+    out.innerHTML = 'That didn\'t go through. Please email <a href="mailto:support@cd88direct.com">support@cd88direct.com</a>.';
+  } finally {
+    send.disabled = false;
+  }
+});
+
+const views = document.querySelectorAll('#hero-phone .view');
+const tags = [['Captured', 'Signed on the device'], ['Signed', 'The applicant signs on screen'], ['Verified', 'The agent checks every field'], ['Saved offline', 'Encrypted until there\'s signal']];
+const tagA = document.getElementById('tag-a');
+let v = 0;
+if (!reduce) setInterval(() => {
+  views[v].classList.remove('on');
+  v = (v + 1) % views.length;
+  views[v].classList.add('on');
+  tagA.innerHTML = `<b>${tags[v][0]}</b>${tags[v][1]}`;
+}, 3600);
+}
+</script>
+</Base>

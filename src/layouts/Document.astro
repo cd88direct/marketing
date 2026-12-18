@@ -1,0 +1,23 @@
+---
+import Base from "./Base.astro";
+import "../styles/document.css";
+
+interface Props {
+  title: string;
+  heading: string;
+  intro?: string;
+  links: { href: string; label: string }[];
+}
+const { title, heading, intro, links } = Astro.props;
+---
+<Base title={title}>
+<header><div class="w">
+  <div class="mark"><div class="seal">88</div><div class="word">CD88<b>DIRECT</b></div></div>
+  <h1>{heading}</h1>
+  {intro && <p>{intro}</p>}
+  <nav>{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+</div></header>
+<main><div class="w">
+<slot />
+</div></main>
+</Base>
