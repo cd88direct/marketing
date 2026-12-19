@@ -17,7 +17,7 @@
     {
       "name": "EMAIL",
       "allowed_sender_addresses": ["website@cd88direct.com"],
-      "allowed_destination_addresses": ["support@cd88direct.com"]
+      "allowed_destination_addresses": ["hello@cd88direct.com"]
     }
   ],
   "observability": {

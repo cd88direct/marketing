@@ -645,13 +645,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--gl)}
       <div>
         <h2>Bring your next pay period onto CD88Direct.</h2>
         <p>Tell us a little about your program and we'll walk you through the field app and the console with your own carriers and calendar in mind.</p>
-        <a class="mail" href="mailto:support@cd88direct.com">support@cd88direct.com</a>
+        <a class="mail" href="mailto:hello@cd88direct.com">hello@cd88direct.com</a>
       </div>
       <form class="form" id="contact" novalidate>
         <label>Name<input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err"><span class="err" id="c-name-err" aria-hidden="true"></span></label>
         <label>Work email<input id="c-email" name="email" type="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" autocomplete="email" required aria-describedby="c-email-err"><span class="err" id="c-email-err" aria-hidden="true"></span></label>
         <label>Organization<input id="c-org" name="organization" autocomplete="organization"></label>
-        <label>You are<select id="c-role" name="role"><option>An administrator (TPA)</option><option>A broker</option><option>A carrier</option><option>Something else</option></select></label>
+        <label>You are<select id="c-role" name="role"><option>Third Party Admin</option><option>Broker</option><option>Provider</option><option>Other</option></select></label>
         <label class="w">How can we help?<textarea id="c-msg" name="message" required aria-describedby="c-msg-err"></textarea><span class="err" id="c-msg-err" aria-hidden="true"></span></label>
         <label class="hp" aria-hidden="true">Leave this empty<input id="c-hp" name="website" tabindex="-1" autocomplete="off"></label>
         <button class="btn" type="submit" id="c-send">Send</button>
@@ -664,7 +664,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gl)}
 <footer>
   <div class="wrap">
     <a class="mark" href="#top"><span class="seal">88</span><span class="word">CD88<b>DIRECT</b></span></a>
-    <ul><li><a href="/privacy">Privacy</a></li><li><a href="/support">Support</a></li><li><a href="mailto:support@cd88direct.com">support@cd88direct.com</a></li></ul>
+    <ul><li><a href="/privacy">Privacy</a></li><li><a href="/support">Support</a></li><li><a href="mailto:hello@cd88direct.com">hello@cd88direct.com</a></li></ul>
     <span>© 2026 CD88Direct. Not affiliated with the State Controller's Office.</span>
   </div>
 </footer>
@@ -779,7 +779,7 @@ form.addEventListener('submit', async e => {
     thanks.focus();
   } catch {
     out.className = 'failed';
-    out.innerHTML = 'That didn\'t go through. Please email <a href="mailto:support@cd88direct.com">support@cd88direct.com</a>.';
+    out.innerHTML = 'That didn\'t go through. Please email <a href="mailto:hello@cd88direct.com">hello@cd88direct.com</a>.';
     out.focus();
   } finally {
     send.disabled = false;

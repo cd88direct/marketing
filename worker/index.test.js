@@ -13,7 +13,7 @@ const dana = {
   name: "Dana Reyes",
   email: "dana@acmebrokers.com",
   organization: "Acme Brokers",
-  role: "A broker",
+  role: "Broker",
   message: "We'd like a demo for our next pay period.",
   website: "",
 };
@@ -24,10 +24,10 @@ test("a visitor's message reaches support, with their email as reply-to", async 
 
   assert.equal(res.status, 204);
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].to, "support@cd88direct.com");
+  assert.equal(sent[0].to, "hello@cd88direct.com");
   assert.equal(sent[0].from, "website@cd88direct.com");
   assert.equal(sent[0].replyTo, "dana@acmebrokers.com");
-  for (const value of ["Dana Reyes", "dana@acmebrokers.com", "Acme Brokers", "A broker", "We'd like a demo for our next pay period."]) {
+  for (const value of ["Dana Reyes", "dana@acmebrokers.com", "Acme Brokers", "Broker", "We'd like a demo for our next pay period."]) {
     assert.ok(sent[0].text.includes(value), `body has ${value}`);
   }
 });

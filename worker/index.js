@@ -1,7 +1,7 @@
-// Serves the static site and sends the homepage contact form to support@cd88direct.com.
-const TO = "support@cd88direct.com";
+// Serves the static site and sends the homepage contact form to hello@cd88direct.com.
+const TO = "hello@cd88direct.com";
 const FROM = "website@cd88direct.com";
-const ROLES = ["An administrator (TPA)", "A broker", "A carrier", "Something else"];
+const ROLES = ["Third Party Admin", "Broker", "Provider", "Other"];
 
 export default {
   async fetch(request, env) {
