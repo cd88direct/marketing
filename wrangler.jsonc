@@ -6,11 +6,12 @@
   "compatibility_date": "2026-12-01",
   // @sentry/cloudflare needs it.
   "compatibility_flags": ["nodejs_compat"],
-  // /api/* runs the Worker; everything else is a file Astro built into dist/. /privacy serves privacy.html.
+  // /api/* and / run the Worker (/ for the MAINTENANCE switch); everything else is a file Astro built into dist/.
+  // /privacy serves privacy.html.
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },

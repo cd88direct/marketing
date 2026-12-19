@@ -1,4 +1,5 @@
-// Serves the static site and sends the homepage contact form to hello@cd88direct.com.
+// Serves the static site and sends the homepage contact form to hello@cd88direct.com. While the MAINTENANCE secret
+// is set (any non-empty value), / shows the maintenance page; /privacy and /support stay up.
 import * as Sentry from "@sentry/cloudflare";
 import { sentryOptions } from "./sentry.js";
 
@@ -9,6 +10,7 @@ const ROLES = ["Third Party Admin", "Broker", "Provider", "Other"];
 export default Sentry.withSentry(sentryOptions, {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/" && env.MAINTENANCE) return env.ASSETS.fetch(new Request(new URL("/maintenance", url), request));
     if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
 

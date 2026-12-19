@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/global.css";
+---
+<Base
+  title="CD88Direct"
+  description="The new CD88Direct site is under construction."
+  bodyClass="bg-navy font-sans text-on"
+>
+
+<main class="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgb(201_168_92/.14),transparent_55%)]"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-on)_1px,transparent_1px)] [background-size:22px_22px] opacity-[.07] [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]"></div>
+
+  <div class="absolute top-9 left-6 font-serif text-lg font-bold md:left-11">CD88<span class="text-gl">DIRECT</span></div>
+
+  <div aria-hidden="true" class="relative flex size-40 items-center justify-center rounded-full border-[5px] border-on md:size-[230px] md:border-7">
+    <div class="absolute -inset-5 animate-[spin_40s_linear_infinite_reverse] rounded-full border border-dashed border-on/25 motion-reduce:animate-none md:-inset-8"></div>
+    <div class="absolute inset-[7px] animate-[spin_14s_linear_infinite] rounded-full border-2 border-dashed border-gold motion-reduce:animate-none md:inset-2.5 md:border-[2.5px]"></div>
+    <div class="absolute -inset-5 animate-[spin_6s_linear_infinite] motion-reduce:animate-none md:-inset-8">
+      <span class="absolute top-0 left-1/2 size-2.5 -translate-1/2 rounded-full bg-gl shadow-[0_0_14px_3px_rgb(201_168_92/.6)]"></span>
+    </div>
+    <span class="font-serif text-[65px] leading-none font-bold md:text-[94px]">88</span>
+  </div>
+
+  <div class="relative mt-12 inline-flex items-center gap-2 rounded-full border border-gl/35 bg-gl/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[.14em] text-gl uppercase">
+    <span aria-hidden="true" class="relative flex size-[7px]">
+      <span class="absolute inset-0 animate-ping rounded-full bg-gl motion-reduce:animate-none"></span>
+      <span class="relative size-[7px] rounded-full bg-gl"></span>
+    </span>
+    Under construction
+  </div>
+
+  <h1 class="relative my-3 text-[34px] leading-[1.1] font-semibold tracking-[-.02em] md:text-[46px]">Something new is on the way</h1>
+  <p class="relative max-w-[460px] text-base leading-[1.6] text-pretty text-on/72">We're hard at work on the new CD88Direct site. Check back soon.</p>
+
+  <div aria-hidden="true" class="relative mt-8 h-[3px] w-[220px] overflow-hidden rounded-full bg-on/12">
+    <div class="h-full w-2/5 animate-sweep rounded-full bg-gradient-to-r from-transparent via-gl to-transparent motion-reduce:animate-none"></div>
+  </div>
+
+  <nav aria-label="Site" class="relative mt-5 flex items-center gap-3 text-[13px] font-semibold">
+    <a class="underline decoration-on/30 underline-offset-4 hover:decoration-on focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gl" href="/privacy">Privacy</a>
+    <span aria-hidden="true" class="size-[3px] rounded-full bg-on/30"></span>
+    <a class="underline decoration-on/30 underline-offset-4 hover:decoration-on focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gl" href="/support">Support</a>
+    <span aria-hidden="true" class="size-[3px] rounded-full bg-on/30"></span>
+    <a class="underline decoration-on/30 underline-offset-4 hover:decoration-on focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gl" href="mailto:hello@cd88direct.com">Contact</a>
+  </nav>
+</main>
+
+</Base>
