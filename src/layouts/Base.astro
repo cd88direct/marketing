@@ -17,7 +17,7 @@ const { title, description, htmlClass, bodyClass } = Astro.props;
 <link rel="icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-{/* Inline in <head>, so a theme chosen on the homepage applies before the page paints. */}
+{/* Inline in <head>, so a theme the visitor chose earlier applies before the page paints. */}
 <script is:inline>
 {
 const theme = localStorage.getItem('theme');
