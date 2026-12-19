@@ -12,7 +12,7 @@ What the owner wants when they aren't here to ask. `/agent-kit:auto` and the dec
 ## Defaults
 
 - The smaller change wins.
-- Plain Astro and plain CSS: no client-side framework, no CSS framework.
+- Plain Astro and Tailwind: no client-side framework, and as little custom CSS as possible.
 - Match the existing pages' look and patterns.
 - Never change the privacy policy's wording.
 
