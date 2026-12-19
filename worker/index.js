@@ -1,9 +1,12 @@
 // Serves the static site and sends the homepage contact form to hello@cd88direct.com.
+import * as Sentry from "@sentry/cloudflare";
+import { sentryOptions } from "./sentry.js";
+
 const TO = "hello@cd88direct.com";
 const FROM = "website@cd88direct.com";
 const ROLES = ["Third Party Admin", "Broker", "Provider", "Other"];
 
-export default {
+export default Sentry.withSentry(sentryOptions, {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
@@ -37,10 +40,10 @@ export default {
         text: `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || "Not given"}\nThey are: ${role}\n\n${message}\n`,
       });
     } catch (err) {
-      // Workers Logs keeps this; the visitor's fields stay out of it.
-      console.error("Contact send failed", err.code, err.message);
+      // Sentry keeps this; the visitor's fields stay out of it (worker/sentry.js).
+      Sentry.captureException(err, { tags: { emailCode: err?.code } });
       return new Response("Send failed", { status: 502 });
     }
     return new Response(null, { status: 204 });
   },
-};
+});

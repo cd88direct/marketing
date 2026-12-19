@@ -4,6 +4,8 @@
   "account_id": "dc70ae1a9d9aba0e1b9effbfa57f346e",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // @sentry/cloudflare needs it.
+  "compatibility_flags": ["nodejs_compat"],
   // /api/* runs the Worker; everything else is a file Astro built into dist/. /privacy serves privacy.html.
   "assets": {
     "directory": "./dist",
@@ -19,13 +21,7 @@
       "allowed_sender_addresses": ["website@cd88direct.com"],
       "allowed_destination_addresses": ["hello@cd88direct.com"]
     }
-  ],
-  "observability": {
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true
-    }
-  }
+  ]
   // Once the domain is on Cloudflare, add it here:
   // "routes": [{ "pattern": "cd88direct.com", "custom_domain": true }]
 }

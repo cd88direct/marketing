@@ -9,8 +9,14 @@ handles `/api/contact`.
 - `/privacy` — privacy policy URL (account deletion section at `/privacy#deletion`)
 - `POST /api/contact` — the homepage contact form; emails support@cd88direct.com from website@cd88direct.com
   through Cloudflare Email Service. `wrangler dev` doesn't deliver mail locally. When Email Service refuses a send, it
-  answers 502 and logs the error's code and message, which Workers Logs keeps (the Worker's Logs tab in the Cloudflare
-  dashboard). The Worker's email regex and the email field's `pattern` are one rule, so change both together.
+  answers 502 and reports the error, with Email Service's code as the `emailCode` tag, to Sentry. The Worker's email
+  regex and the email field's `pattern` are one rule, so change both together.
+
+Errors go to the `marketing` Sentry project (`worker/sentry.js`), and only the request's method and path go with them:
+no query, headers, body or visitor fields, and the project is set to drop IP addresses. Sentry is off without the `SENTRY_DSN` secret, so local runs and tests send
+nothing; set it on the deployed Worker with `wrangler secret put SENTRY_DSN`, or put it in `.dev.vars` to try Sentry
+from `pnpm preview`. `pnpm deploy` tags each deploy's errors with its commit as the release, and uploads the Worker's
+source maps under it so stack traces show `worker/*.js`.
 
 Pages live in `src/pages/`. `src/layouts/Base.astro` holds the shared `<head>`; `src/layouts/Document.astro` is the
 header and layout for plain pages like privacy and support. Files in `public/` are copied as they are.
@@ -20,5 +26,5 @@ pnpm install
 pnpm dev      # Astro only, http://localhost:4321 (the contact form won't work here)
 pnpm preview  # builds, then runs the site and the Worker together, http://localhost:8787
 pnpm test     # the Worker's tests, with Node's test runner
-pnpm deploy   # builds and deploys; needs `wrangler login` first
+pnpm deploy   # builds, deploys and uploads source maps to Sentry; needs `wrangler login` and `sentry auth login`
 ```
