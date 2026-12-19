@@ -7,7 +7,7 @@ import Base from "../layouts/Base.astro";
 --navy:#152742;--deep:#0e1b2e;--gold:#B08D3F;--gl:#C9A85C;--on:#f7f7f5;
 --bg:light-dark(#f7f7f5,#0b1626);--panel:light-dark(#fff,#132440);--ink:light-dark(#1a2230,#e9ecf1);
 --head:light-dark(#152742,#f7f7f5);--muted:light-dark(rgba(21,39,66,.66),rgba(247,247,245,.68));
---rule:light-dark(rgba(21,39,66,.12),rgba(247,247,245,.12));--acc:light-dark(#8f6f2c,#C9A85C);--stone:light-dark(#efeeea,#0e1b2e)}
+--rule:light-dark(rgba(21,39,66,.12),rgba(247,247,245,.12));--acc:light-dark(#8f6f2c,#C9A85C);--stone:light-dark(#efeeea,#0e1b2e);--err:#ff8f87}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -253,6 +253,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--gl)}
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form output{grid-column:1/-1;font-size:15px;color:rgba(247,247,245,.82);min-height:1.5em}
 .form output a{color:var(--gl)}
+.form [aria-invalid=true]{border-color:var(--err)}
+.form .err{font-size:14px;color:var(--err)}
+.form .err:empty{display:none}
+.form output.failed{border:1.5px solid var(--err);border-radius:12px;padding:10px 14px;color:var(--on)}
+.thanks{position:relative;z-index:1;background:var(--deep);color:var(--on);border-radius:20px;padding:28px;font-size:22px;line-height:1.35}
 @media(max-width:520px){.form{grid-template-columns:minmax(0,1fr);padding:20px}}
 @media(prefers-reduced-motion:reduce){.lane{flex-wrap:wrap;width:auto}.lane.b{display:none}.marq{mask-image:none;-webkit-mask-image:none}}
 
@@ -643,14 +648,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--gl)}
         <a class="mail" href="mailto:support@cd88direct.com">support@cd88direct.com</a>
       </div>
       <form class="form" id="contact" novalidate>
-        <label>Name<input id="c-name" name="name" autocomplete="name" required></label>
-        <label>Work email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+        <label>Name<input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err"><span class="err" id="c-name-err" aria-hidden="true"></span></label>
+        <label>Work email<input id="c-email" name="email" type="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" autocomplete="email" required aria-describedby="c-email-err"><span class="err" id="c-email-err" aria-hidden="true"></span></label>
         <label>Organization<input id="c-org" name="organization" autocomplete="organization"></label>
         <label>You are<select id="c-role" name="role"><option>An administrator (TPA)</option><option>A broker</option><option>A carrier</option><option>Something else</option></select></label>
-        <label class="w">How can we help?<textarea id="c-msg" name="message" required></textarea></label>
+        <label class="w">How can we help?<textarea id="c-msg" name="message" required aria-describedby="c-msg-err"></textarea><span class="err" id="c-msg-err" aria-hidden="true"></span></label>
         <label class="hp" aria-hidden="true">Leave this empty<input id="c-hp" name="website" tabindex="-1" autocomplete="off"></label>
         <button class="btn" type="submit" id="c-send">Send</button>
-        <output id="c-out" aria-live="polite"></output>
+        <output id="c-out" aria-live="polite" tabindex="-1"></output>
       </form>
     </div>
   </div>
@@ -741,22 +746,41 @@ for (const [id, set] of [['lane-a', names.slice(0, half)], ['lane-b', names.slic
 const form = document.getElementById('contact');
 const out = document.getElementById('c-out');
 const send = document.getElementById('c-send');
+const required = [...form.querySelectorAll('[required]')];
+const mark = f => {
+  const bad = !f.validity.valid;
+  if (bad) f.setAttribute('aria-invalid', 'true');
+  else f.removeAttribute('aria-invalid');
+  document.getElementById(`${f.id}-err`).textContent = bad ? f.validationMessage : '';
+};
+form.addEventListener('input', e => {
+  if (e.target.hasAttribute('aria-invalid')) mark(e.target);
+});
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(form));
-  if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message.trim()) {
-    out.textContent = 'Please add your name, a work email and a message.';
+  required.forEach(mark);
+  const first = required.find(f => !f.validity.valid);
+  if (first) {
+    first.focus();
     return;
   }
+  const data = Object.fromEntries(new FormData(form));
   send.disabled = true;
+  out.className = '';
   out.textContent = 'Sending…';
   try {
     const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
     if (!r.ok) throw new Error(r.status);
-    form.reset();
-    out.textContent = "Thanks. We've got your message and will write back soon.";
+    const thanks = document.createElement('div');
+    thanks.className = 'thanks';
+    thanks.tabIndex = -1;
+    thanks.textContent = "Thanks. We've got your message and will write back soon.";
+    form.replaceWith(thanks);
+    thanks.focus();
   } catch {
+    out.className = 'failed';
     out.innerHTML = 'That didn\'t go through. Please email <a href="mailto:support@cd88direct.com">support@cd88direct.com</a>.';
+    out.focus();
   } finally {
     send.disabled = false;
   }

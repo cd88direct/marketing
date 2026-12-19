@@ -15,6 +15,7 @@ The profile the agent-kit plugin's skills read. They refer to each section headi
 ## Gates
 
 - `pnpm build`
+- `pnpm test`
 - **Not read**: `*.md`
 
 ## Smoke

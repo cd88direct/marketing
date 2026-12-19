@@ -28,13 +28,19 @@ export default {
       return new Response("Missing name, email or message", { status: 422 });
     }
 
-    await env.EMAIL.send({
-      to: TO,
-      from: FROM,
-      replyTo: email,
-      subject: `Website: ${name}${organization ? ` (${organization})` : ""}`,
-      text: `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || "Not given"}\nThey are: ${role}\n\n${message}\n`,
-    });
+    try {
+      await env.EMAIL.send({
+        to: TO,
+        from: FROM,
+        replyTo: email,
+        subject: `Website: ${name}${organization ? ` (${organization})` : ""}`,
+        text: `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || "Not given"}\nThey are: ${role}\n\n${message}\n`,
+      });
+    } catch (err) {
+      // Workers Logs keeps this; the visitor's fields stay out of it.
+      console.error("Contact send failed", err.code, err.message);
+      return new Response("Send failed", { status: 502 });
+    }
     return new Response(null, { status: 204 });
   },
 };
