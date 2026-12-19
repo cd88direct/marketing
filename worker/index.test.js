@@ -31,3 +31,21 @@ test("a visitor's message reaches support, with their email as reply-to", async 
     assert.ok(sent[0].text.includes(value), `body has ${value}`);
   }
 });
+
+// Stands in for the ASSETS binding: answers with the path it was asked for.
+const assets = { fetch: async req => new Response(new URL(req.url).pathname) };
+const get = path => worker.fetch(new Request(`https://cd88direct.com${path}`), { ASSETS: assets, MAINTENANCE: "on" });
+
+test("with MAINTENANCE set, the homepage shows the maintenance page", async () => {
+  assert.equal(await (await get("/")).text(), "/maintenance");
+});
+
+test("with MAINTENANCE set, privacy and support stay up", async () => {
+  assert.equal(await (await get("/privacy")).text(), "/privacy");
+  assert.equal(await (await get("/support")).text(), "/support");
+});
+
+test("without MAINTENANCE, the homepage is the homepage", async () => {
+  const res = await worker.fetch(new Request("https://cd88direct.com/"), { ASSETS: assets });
+  assert.equal(await res.text(), "/");
+});

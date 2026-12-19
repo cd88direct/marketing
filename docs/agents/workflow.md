@@ -22,8 +22,9 @@ The profile the agent-kit plugin's skills read. They refer to each section headi
 
 - **Routes**, when a slice touches `src/`, `worker/`, `public/`, `astro.config.mjs` or `wrangler.jsonc`: run
   `pnpm preview --port <port>`, then check that `/`, `/privacy` and `/support` return 200, `/privacy/` redirects to
-  `/privacy`, an unknown path returns 404, `GET /api/contact` returns 405 and a POST missing fields returns 422. A new
-  scenario goes in this list.
+  `/privacy`, an unknown path returns 404, `GET /api/contact` returns 405 and a POST missing fields returns 422. With
+  `MAINTENANCE=on` in `.dev.vars`, `/` serves the maintenance page and `/privacy` and `/support` still return 200. A
+  new scenario goes in this list.
 - **Try it**: `pnpm preview`, then open http://localhost:8787. The contact form accepts posts, but `wrangler dev`
   delivers no mail.
 
