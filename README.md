@@ -5,7 +5,8 @@ Static site built with [Astro](https://astro.build) and served by Cloudflare Wor
 handles `/api/contact`.
 
 - `/` — home (`src/pages/index.astro`); for now an under construction cover linking to Privacy, Support and
-  hello@cd88direct.com. Reverting 9887493 brings back the full homepage, with its contact form and theme switch.
+  hello@cd88direct.com. The full homepage, with its contact form and theme switch, is
+  `src/pages/index.astro` at 01b46c4 on master; `git checkout 01b46c4 -- src/pages/index.astro` restores it.
 - `/support` — support URL for App Store / Play
 - `/privacy` — privacy policy URL (account deletion section at `/privacy#deletion`)
 - `POST /api/contact` — the homepage contact form (not on the site while the cover is up); emails support@cd88direct.com from website@cd88direct.com
