@@ -21,6 +21,12 @@ source maps under it so stack traces show `worker/*.js`.
 Pages live in `src/pages/`. `src/layouts/Base.astro` holds the shared `<head>`; `src/layouts/Document.astro` is the
 header and layout for plain pages like privacy and support. Files in `public/` are copied as they are.
 
+The homepage is styled with Tailwind, through its Vite plugin. Its theme (colours light and dark, fonts, breakpoints,
+animations) is `src/styles/global.css`, which only the homepage loads for now; the plain pages keep
+`src/styles/document.css`. The sun/moon button in the homepage's nav switches between light and dark and keeps the
+choice in the browser (`localStorage` key `theme`); a script in `Base.astro`'s `<head>` applies it before a page
+paints, so every page opens in it.
+
 ```sh
 pnpm install
 pnpm dev      # Astro only, http://localhost:4321 (the contact form won't work here)
